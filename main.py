@@ -536,17 +536,20 @@ html_content = """<!DOCTYPE html>
                 min-height: 85px !important;
             }
 
-            /* TESLA — SHORTEN RIGHT COLUMN ONLY */
-            @media (min-width: 1000px) and (max-height: 900px) {
-
-                .dashboard-grid > .column:last-child {
-                    zoom: 0.82;
-                    width: 121.95%;
-                    height: 100%;
-                    transform-origin: top left;
-                }
-
+            /* TESLA — SHORTER RIGHT SIDEBAR */
+            .dashboard-grid > .column:last-child {
+                height: 82% !important;
+                max-height: 82% !important;
+                align-self: flex-start;
+                overflow: hidden !important;
             }
+
+            #tape-panel {
+                flex: 1 1 auto !important;
+                min-height: 80px !important;
+            }
+
+            
         }
 
 
