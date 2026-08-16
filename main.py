@@ -511,6 +511,30 @@ html_content = """<!DOCTYPE html>
                 height: 350px;
                 flex: none;
             }
+
+            /* TESLA RIGHT COLUMN HEIGHT FIT */
+            .dashboard-grid > .column:last-child {
+                gap: 3px !important;
+            }
+
+            .dashboard-grid > .column:last-child .panel {
+                padding-top: 3px !important;
+                padding-bottom: 3px !important;
+            }
+
+            .dashboard-grid > .column:last-child .panel-header {
+                margin-bottom: 1px !important;
+            }
+
+            .dashboard-grid > .column:last-child .list-box {
+                padding-top: 2px !important;
+                padding-bottom: 2px !important;
+                line-height: 1 !important;
+            }
+
+            #tape-panel {
+                min-height: 85px !important;
+            }
         }
     </style>
 </head>
