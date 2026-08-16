@@ -109,12 +109,13 @@ html_content = """<!DOCTYPE html>
             height: calc(100vh - 22px); 
             width: 100%; 
         }
-        .column { 
-            display: flex; 
-            flex-direction: column; 
-            gap: 6px; 
-            height: 100%; 
-            overflow: hidden;
+        /* RIGHT PANEL DESKTOP SCROLL */
+        .dashboard-grid > .column:last-child {
+            height: calc(100vh - 30px) !important;
+            max-height: calc(100vh - 30px) !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            padding-right: 4px;
         }
         .panel { 
             background: #131722; 
@@ -139,7 +140,8 @@ html_content = """<!DOCTYPE html>
         
         /* TRADINGVIEW ISOLATION FIX */
         #chart-panel {
-            flex: 1; 
+            flex: none;
+            height: 650px;
             display: flex;
             flex-direction: column;
         }
@@ -196,10 +198,10 @@ html_content = """<!DOCTYPE html>
         }
         
         #tape-panel {
-            flex: 1; 
+            height: 350px;
+            flex: none;
             display: flex;
             flex-direction: column;
-            min-height: 150px;
         }
         .tape-container {
             flex: 1;
@@ -283,24 +285,26 @@ html_content = """<!DOCTYPE html>
             }
         }
 
-        /* DESKTOP PAGE SCROLL */
-        html,
-        body {
-            height: auto !important;
-            min-height: 100%;
-            overflow-y: auto !important;
-            overflow-x: hidden;
+       html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
         }
 
         .dashboard-grid {
-            height: auto !important;
-            min-height: calc(100vh - 30px);
+            height: calc(100vh - 22px);
         }
 
         .column {
-            height: auto !important;
-            overflow: visible !important;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            height: 100%;
+            overflow: hidden;
         }
+
+       
+       
     </style>
 </head>
 <body>
