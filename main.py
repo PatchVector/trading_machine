@@ -432,6 +432,39 @@ html_content = """<!DOCTYPE html>
                 padding: 1px 5px;
                 grid-template-columns: 54px 1fr 58px;
             }
+
+            /* TESLA RIGHT COLUMN FIT */
+            .dashboard-grid > .column:last-child {
+                gap: 3px !important;
+            }
+
+            .dashboard-grid > .column:last-child .panel {
+                padding: 3px 5px !important;
+            }
+
+            .dashboard-grid > .column:last-child .panel-header {
+                font-size: 9px !important;
+                margin-bottom: 2px !important;
+            }
+
+            .dashboard-grid > .column:last-child .list-box {
+                font-size: 8px !important;
+                line-height: 1.05 !important;
+                padding: 2px 5px !important;
+                gap: 0 !important;
+            }
+
+            .dashboard-grid > .column:last-child .metric-title {
+                font-size: 8px !important;
+            }
+
+            .dashboard-grid > .column:last-child .metric-value {
+                font-size: 9px !important;
+            }
+
+            #tape-panel {
+                min-height: 100px !important;
+            }
         }
 
         /* =========================================================
