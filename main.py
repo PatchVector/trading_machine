@@ -303,7 +303,66 @@ html_content = """<!DOCTYPE html>
             overflow: hidden;
         }
 
-       
+       /* TESLA COMPACT VIEW */
+        @media (min-width: 1000px) and (max-height: 900px) {
+
+            html,
+            body {
+                width: 100%;
+                height: 100%;
+                overflow: hidden !important;
+            }
+
+            .dashboard-grid {
+                height: calc(100vh - 22px) !important;
+                grid-template-columns: 2fr 1fr;
+                gap: 6px;
+            }
+
+            .column {
+                height: 100% !important;
+                overflow: hidden !important;
+                gap: 4px;
+            }
+
+            #chart-panel {
+                height: 430px !important;
+                flex: none !important;
+            }
+
+            #chart-wrapper {
+                height: 100% !important;
+            }
+
+            #visualizer-panel {
+                height: 150px !important;
+                min-height: 150px !important;
+                flex: none !important;
+            }
+
+            #music-box-container {
+                height: 90px !important;
+            }
+
+            #tape-panel {
+                height: 180px !important;
+                flex: none !important;
+            }
+
+            .panel {
+                padding: 4px 6px;
+            }
+
+            .panel-header {
+                margin-bottom: 3px;
+                font-size: 10px;
+            }
+
+            .metric-grid {
+                gap: 2px;
+                font-size: 10px;
+            }
+        }
        
     </style>
 </head>
