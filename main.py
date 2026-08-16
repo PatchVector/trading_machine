@@ -282,6 +282,25 @@ html_content = """<!DOCTYPE html>
                 flex: none !important; 
             }
         }
+
+        /* DESKTOP PAGE SCROLL */
+        html,
+        body {
+            height: auto !important;
+            min-height: 100%;
+            overflow-y: auto !important;
+            overflow-x: hidden;
+        }
+
+        .dashboard-grid {
+            height: auto !important;
+            min-height: calc(100vh - 30px);
+        }
+
+        .column {
+            height: auto !important;
+            overflow: visible !important;
+        }
     </style>
 </head>
 <body>
