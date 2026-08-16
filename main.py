@@ -74,761 +74,359 @@ html_content = """<!DOCTYPE html>
     <title>Trading Engine Dashboard</title>
     <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        html,
-        body {
-            width: 100%;
-            height: 100vh;
-            max-height: 100vh;
-            overflow: hidden;
-            background: #0b0e14;
-            color: #fff;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-
-        /* =========================================================
-        TOP BANNER
-        ========================================================= */
-
-        .mission-banner {
-            background: #131722;
-            padding: 3px 8px;
-            text-align: center;
-            color: #0ecb81;
-            font-style: italic;
-            font-weight: bold;
-            font-size: 11px;
-            border-bottom: 1px solid #2a2e39;
-            height: 22px;
-            line-height: 16px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* =========================================================
-        MAIN DASHBOARD
-        ========================================================= */
-
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 6px;
-            padding: 6px;
-            width: 100%;
-            height: calc(100vh - 22px);
-        }
-
-        .column {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            height: 100%;
-            min-height: 0;
-            overflow: hidden;
-        }
-
-        /* =========================================================
-        GENERAL PANELS
-        ========================================================= */
-
-        .panel {
-            background: #131722;
-            border: 1px solid #2a2e39;
-            border-radius: 6px;
-            padding: 6px 8px;
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-            min-height: 0;
-            overflow: hidden;
-        }
-
-        .panel-header {
-            font-weight: bold;
-            margin-bottom: 4px;
-            color: #d1d4dc;
-            font-size: 11px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-shrink: 0;
-        }
-
-        /* =========================================================
-        CHART
-        ========================================================= */
-
-        #chart-panel {
-            flex: 1 1 auto;
-            min-height: 0;
-            display: flex;
-            flex-direction: column;
-        }
-
-        #chart-wrapper {
-            position: relative;
-            flex: 1;
-            width: 100%;
-            min-height: 0;
-        }
-
-        #tradingview_chart {
-            position: absolute;
-            inset: 0;
-        }
-
-        /* =========================================================
-        MUSIC VISUALIZER
-        ========================================================= */
-
-        #visualizer-panel {
-            height: 145px;
-            min-height: 145px;
-            flex: 0 0 145px;
-        }
-
-        #music-box-container {
-            width: 100%;
-            height: 90px;
-            background: radial-gradient(circle at center, #111422 0%, #030407 100%);
-            border-radius: 4px;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid #2a2e39;
-        }
-
-        /* =========================================================
-        RIGHT COLUMN METRICS
-        ========================================================= */
-
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4px;
-            width: 100%;
-        }
-
-        .metric-box {
-            background: #1e222d;
-            padding: 4px 6px;
-            border-radius: 4px;
-            border-left: 3px solid #3b82f6;
-            word-break: break-word;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .metric-title {
-            font-size: 9px;
-            color: #848e9c;
-            text-transform: uppercase;
-        }
-
-        .metric-value {
-            font-size: 12px;
-            font-weight: bold;
-            margin-top: 2px;
-        }
-
-        .loading {
-            color: #f59e0b;
-            font-style: italic;
-        }
-
-        .value {
-            color: #0ecb81;
-        }
-
-        .list-box {
-            background: #1e222d;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-family: monospace;
-            font-size: 10px;
-            width: 100%;
-            line-height: 1.2;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        /* =========================================================
-        TIME & SALES
-        ========================================================= */
-
-        #tape-panel {
-            flex: 1 1 auto;
-            min-height: 140px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .tape-container {
-            flex: 1;
-            min-height: 0;
-            overflow-y: auto;
-            overflow-x: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .tape-header-row,
-        .tape-row {
-            display: grid;
-            grid-template-columns: 60px 1fr 65px;
-            padding: 2px 6px;
-            border-bottom: 1px solid #2a2e39;
-            align-items: center;
-            font-size: 11px;
-        }
-
-        .tape-header-row {
-            background: #131722;
-            color: #848e9c;
-            font-weight: bold;
-            position: sticky;
-            top: 0;
-            z-index: 2;
-        }
-
-        .tape-row.bull div {
-            color: #0ecb81 !important;
-        }
-
-        .tape-row.bear div {
-            color: #f6465d !important;
-        }
-
-        .tape-row.neutral div {
-            color: #848e9c !important;
-        }
-
-        .tape-row.large-print.bull {
-            background: linear-gradient(
-                90deg,
-                rgba(255, 215, 0, 0.45),
-                rgba(14, 203, 129, 0.30)
-            ) !important;
-            border-left: 3px solid #ffd700;
-        }
-
-        .tape-row.large-print.bull div {
-            color: #ffd700 !important;
-            font-weight: bold;
-        }
-
-        .tape-row.large-print.bear {
-            background: linear-gradient(
-                90deg,
-                rgba(255, 215, 0, 0.45),
-                rgba(246, 70, 93, 0.30)
-            ) !important;
-            border-left: 3px solid #ffd700;
-        }
-
-        .tape-row.large-print.bear div {
-            color: #ffd700 !important;
-            font-weight: bold;
-        }
-
-        /* =========================================================
-        MUSIC BUTTONS
-        ========================================================= */
-
-        .music-ctrl-btn {
-            background: #1e222d;
-            border: 1px solid #2a2e39;
-            color: #fff;
-            padding: 4px 8px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 11px;
-            font-weight: bold;
-            transition: 0.2s;
-        }
-
-        .music-ctrl-btn:hover {
-            background: #2a2e39;
-            border-color: #3b82f6;
-        }
-
-        /* =========================================================
-        CONNECTION STATUS
-        ========================================================= */
-
-        #status-banner {
-            display: none;
-            background: #f6465d;
-            color: white;
-            padding: 4px;
-            text-align: center;
-            font-size: 11px;
-            font-weight: bold;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 9999;
-        }
-
-        /* =========================================================
-        TESLA / SHORT WIDE SCREEN
-        ========================================================= */
-
-        @media (min-width: 1000px) and (max-height: 900px) {
-
-            .dashboard-grid {
-                gap: 4px;
-                padding: 4px;
-            }
-
-            .column {
-                gap: 4px;
-            }
-
-            .panel {
-                padding: 4px 6px;
-            }
-
-            .panel-header {
-                font-size: 10px;
-                margin-bottom: 2px;
-            }
-
-            #visualizer-panel {
-                height: 118px;
-                min-height: 118px;
-                flex-basis: 118px;
-            }
-
-            #music-box-container {
-                height: 68px;
-            }
-
-            .metric-title {
-                font-size: 8px;
-            }
-
-            .metric-value {
-                font-size: 10px;
-            }
-
-            .list-box {
-                font-size: 9px;
-                padding: 3px 6px;
-                gap: 1px;
-            }
-
-            .tape-header-row,
-            .tape-row {
-                font-size: 9px;
-                padding: 1px 5px;
-                grid-template-columns: 54px 1fr 58px;
-            }
-
-            /* TESLA RIGHT COLUMN FIT */
-            .dashboard-grid > .column:last-child {
-                gap: 3px !important;
-            }
-
-            .dashboard-grid > .column:last-child .panel {
-                padding: 3px 5px !important;
-            }
-
-            .dashboard-grid > .column:last-child .panel-header {
-                font-size: 9px !important;
-                margin-bottom: 2px !important;
-            }
-
-            .dashboard-grid > .column:last-child .list-box {
-                font-size: 8px !important;
-                line-height: 1.05 !important;
-                padding: 2px 5px !important;
-                gap: 0 !important;
-            }
-
-            .dashboard-grid > .column:last-child .metric-title {
-                font-size: 8px !important;
-            }
-
-            .dashboard-grid > .column:last-child .metric-value {
-                font-size: 9px !important;
-            }
-
-            #tape-panel {
-                min-height: 100px !important;
-            }
-        }
-
-        /* =========================================================
-        PHONE
-        ========================================================= */
-
-        @media (max-width: 600px) {
-
-            html,
-            body {
-                height: auto;
-                max-height: none;
-                overflow-y: auto;
-                overflow-x: hidden;
-            }
-
-            .dashboard-grid {
-                display: flex;
-                flex-direction: column;
-                height: auto;
-            }
-
-            .column {
-                height: auto;
-                overflow: visible;
-            }
-
-            #chart-panel {
-                height: 450px;
-                flex: none;
-            }
-
-            #chart-wrapper {
-                height: 100%;
-            }
-
-            #visualizer-panel {
-                height: 145px;
-                min-height: 145px;
-                flex-basis: 145px;
-            }
-
-            #tape-panel {
-                height: 350px;
-                flex: none;
-            }
-
-            /* TESLA RIGHT COLUMN HEIGHT FIT */
-            .dashboard-grid > .column:last-child {
-                gap: 3px !important;
-            }
-
-            .dashboard-grid > .column:last-child .panel {
-                padding-top: 3px !important;
-                padding-bottom: 3px !important;
-            }
-
-            .dashboard-grid > .column:last-child .panel-header {
-                margin-bottom: 1px !important;
-            }
-
-            .dashboard-grid > .column:last-child .list-box {
-                padding-top: 2px !important;
-                padding-bottom: 2px !important;
-                line-height: 1 !important;
-            }
-
-            #tape-panel {
-                min-height: 85px !important;
-            }
-
-            /* TESLA — SHORTER RIGHT SIDEBAR */
-            .dashboard-grid > .column:last-child {
-                height: 82% !important;
-                max-height: 82% !important;
-                align-self: flex-start;
-                overflow: hidden !important;
-            }
-
-            #tape-panel {
-                flex: 1 1 auto !important;
-                min-height: 80px !important;
-            }
-
-            
-        }
-
-
-    </style>
+* { box-sizing: border-box; }
+
+html, body {
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #0b0e14;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.mission-banner {
+    height: 22px;
+    padding: 3px 8px;
+    line-height: 16px;
+    background: #131722;
+    border-bottom: 1px solid #2a2e39;
+    color: #0ecb81;
+    text-align: center;
+    font-size: 11px;
+    font-style: italic;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+    gap: 6px;
+    width: 100%;
+    height: calc(100vh - 22px);
+    padding: 6px;
+    overflow: hidden;
+}
+
+#main-column,
+#right-sidebar {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+#main-column {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) 145px;
+    gap: 6px;
+}
+
+#right-sidebar {
+    display: grid;
+    grid-template-rows: auto auto auto auto minmax(120px, 1fr);
+    gap: 6px;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 6px 8px;
+    overflow: hidden;
+    background: #131722;
+    border: 1px solid #2a2e39;
+    border-radius: 6px;
+}
+
+.panel-header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    color: #d1d4dc;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+#chart-panel { min-height: 0; }
+#chart-wrapper {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+}
+#tradingview_chart { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+#visualizer-panel { min-height: 0; }
+#music-box-container {
+    position: relative;
+    width: 100%;
+    height: 90px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #111422 0%, #030407 100%);
+    border: 1px solid #2a2e39;
+    border-radius: 4px;
+}
+.music-controls {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    flex-wrap: nowrap;
+}
+.music-ctrl-btn {
+    padding: 4px 8px;
+    background: #1e222d;
+    border: 1px solid #2a2e39;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+}
+.music-ctrl-btn:hover { background: #2a2e39; border-color: #3b82f6; }
+
+.data-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 5px 10px;
+    padding: 6px;
+    font-size: 10px;
+    line-height: 1.15;
+}
+.data-grid.two-even { grid-template-columns: 1fr 1fr; }
+.data-label { color: #64748b; }
+.data-value { text-align: right; font-weight: 700; min-width: 0; }
+.divider { grid-column: 1 / -1; border-top: 1px solid #243244; margin: 2px 0; }
+.loading { color: #f59e0b; font-style: italic; }
+.value { color: #0ecb81; }
+
+#price, #trend, #rsi, #fib-tf, #vp-vah, #ob-status { color:#22d3ee; }
+#signal, #fib-50, #vp-poc { color:#facc15; }
+#confidence, #fib-trend, #fib-direction, #fib-0, #fib-236, #fib-382, #fib-786, #fib-100, #ob-heatmap { color:#fff; }
+#buy-sell-ratio, #ob-bullish { color:#22c55e; }
+#fib-618 { color:#22d3ee; }
+#vp-val { color:#60a5fa; }
+#ob-bearish { color:#ef4444; }
+
+#tape-panel { min-height: 0; }
+.tape-container {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+.tape-header-row, .tape-row {
+    display: grid;
+    grid-template-columns: 58px 1fr 62px;
+    align-items: center;
+    padding: 2px 5px;
+    border-bottom: 1px solid #2a2e39;
+    font-size: 10px;
+    line-height: 1.15;
+}
+.tape-header-row {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #131722;
+    color: #848e9c;
+    font-weight: 700;
+}
+.tape-row.bull div { color: #0ecb81 !important; }
+.tape-row.bear div { color: #f6465d !important; }
+.tape-row.neutral div { color: #848e9c !important; }
+.tape-row.large-print.bull,
+.tape-row.large-print.bear {
+    background: linear-gradient(90deg, rgba(255,215,0,.45), rgba(14,203,129,.22)) !important;
+    border-left: 3px solid #ffd700;
+}
+.tape-row.large-print.bear { background: linear-gradient(90deg, rgba(255,215,0,.45), rgba(246,70,93,.25)) !important; }
+.tape-row.large-print.bull div,
+.tape-row.large-print.bear div { color: #ffd700 !important; font-weight: 700; }
+
+#status-banner {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 9999;
+    width: 100%;
+    padding: 4px;
+    background: #f6465d;
+    color: white;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* PHONE PORTRAIT */
+@media (max-width: 600px) and (orientation: portrait) {
+    html, body { height: auto; overflow-y: auto; overflow-x: hidden; }
+    .dashboard-grid { display: flex; flex-direction: column; height: auto; }
+    #main-column, #right-sidebar { height: auto; overflow: visible; }
+    #main-column { display: flex; flex-direction: column; }
+    #chart-panel { height: 450px; flex: none; }
+    #visualizer-panel { height: 145px; flex: none; }
+    #right-sidebar { display: flex; flex-direction: column; }
+    #tape-panel { height: 350px; flex: none; }
+}
+
+/* PHONE LANDSCAPE — measured viewport is 832 x 327 */
+@media (min-width: 601px) and (max-height: 430px) and (orientation: landscape) {
+    .mission-banner { height: 16px; padding: 1px 5px; line-height: 14px; font-size: 7px; }
+    .dashboard-grid {
+        height: calc(100vh - 16px);
+        grid-template-columns: minmax(0, 2fr) minmax(250px, .95fr);
+        gap: 3px;
+        padding: 3px;
+    }
+    #main-column { grid-template-rows: minmax(0, 1fr) 78px; gap: 3px; }
+    #right-sidebar {
+        grid-template-rows: 60px 88px 39px 58px minmax(50px, 1fr);
+        gap: 2px;
+    }
+    .panel { padding: 2px 4px; border-radius: 4px; }
+    .panel-header { margin-bottom: 1px; font-size: 7px; line-height: 1; }
+    #music-box-container { height: 42px; }
+    .music-controls { margin-top: 3px; gap: 3px; }
+    .music-ctrl-btn { padding: 2px 5px; font-size: 8px; }
+    #track-title { font-size: 7px !important; }
+    .data-grid { gap: 1px 6px; padding: 2px 4px; font-size: 7px; line-height: 1; }
+    .divider { margin: 0; }
+    .tape-header-row, .tape-row {
+        grid-template-columns: 42px 1fr 45px;
+        padding: 1px 3px;
+        font-size: 7px;
+        line-height: 1;
+    }
+}
+
+/* TESLA / SHORT WIDE BROWSER — separate from phone */
+@media (min-width: 700px) and (min-height: 431px) and (max-height: 800px) {
+    .mission-banner { height: 18px; padding: 1px 6px; line-height: 15px; font-size: 8px; }
+    .dashboard-grid {
+        height: calc(100vh - 18px);
+        grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+        gap: 4px;
+        padding: 4px;
+    }
+    #main-column { grid-template-rows: minmax(0, 1fr) 112px; gap: 4px; }
+    #right-sidebar {
+        grid-template-rows: 88px 145px 58px 82px minmax(74px, 1fr);
+        gap: 3px;
+    }
+    .panel { padding: 3px 5px; }
+    .panel-header { margin-bottom: 2px; font-size: 9px; line-height: 1; }
+    #music-box-container { height: 64px; }
+    .data-grid { gap: 3px 8px; padding: 4px; font-size: 9px; line-height: 1.05; }
+    .divider { margin: 1px 0; }
+    .tape-header-row, .tape-row {
+        grid-template-columns: 48px 1fr 52px;
+        padding: 1px 4px;
+        font-size: 8px;
+        line-height: 1;
+    }
+}
+</style>
 </head>
 <body>
     <div id="status-banner">⚠️ Connection Lost - Reconnecting...</div>
-    <div class="mission-banner">
-        "A thousand-year bond isn't built on a single day of success; it's built on staying 'Stayin' Alive' through every storm until the infrastructure of our dreams becomes reality."
-    </div>
+    <div class="mission-banner">"A thousand-year bond isn't built on a single day of success; it's built on staying 'Stayin' Alive' through every storm until the infrastructure of our dreams becomes reality."</div>
+
     <div class="dashboard-grid">
-        <!-- LEFT COLUMN -->
-        <div class="column">
+        <div id="main-column">
             <div id="chart-panel" class="panel">
                 <div class="panel-header">📈 TradingView Live Chart</div>
-                <div id="chart-wrapper">
-                    <div id="tradingview_chart"></div>
-                </div>
+                <div id="chart-wrapper"><div id="tradingview_chart"></div></div>
             </div>
 
             <div id="visualizer-panel" class="panel">
                 <div class="panel-header">
-                    🎵 3D Music-Reactive Visualizer 
-                    <span id="track-title" style="font-size: 10px; color: #f0b90b; font-family: monospace;">Track 1: song1</span>
+                    🎵 3D Music-Reactive Visualizer
+                    <span id="track-title" style="font-size:10px;color:#f0b90b;font-family:monospace;">Track 1: song1</span>
                 </div>
-                <div id="music-box-container" style="width: 100%; height: 90px; background: radial-gradient(circle at center, #111422 0%, #030407 100%); border-radius: 4px; position: relative; overflow: hidden; border: 1px solid #2a2e39;"></div>
-                <div style="display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: nowrap;">
-                    <button id="btn-prev" class="music-ctrl-btn" title="Previous Track" style="font-size: 18px; padding: 2px 8px;">⏪</button>
-                    <button id="btn-play-pause" class="music-ctrl-btn" style="background: #0ecb81; color: #000; min-width: 80px;">▶ PLAY</button>
-                    <button id="btn-next" class="music-ctrl-btn" title="Next Track" style="font-size: 18px; padding: 2px 8px;">⏩</button>
-                    <button id="btn-loop" class="music-ctrl-btn" style="background: #1e222d; border-color: #848e9c; color: #848e9c;" title="Auto Play Loop">🔁 LOOP: OFF</button>
+                <div id="music-box-container"></div>
+                <div class="music-controls">
+                    <button id="btn-prev" class="music-ctrl-btn" title="Previous Track">⏪</button>
+                    <button id="btn-play-pause" class="music-ctrl-btn" style="background:#0ecb81;color:#000;min-width:80px;">▶ PLAY</button>
+                    <button id="btn-next" class="music-ctrl-btn" title="Next Track">⏩</button>
+                    <button id="btn-loop" class="music-ctrl-btn" style="border-color:#848e9c;color:#848e9c;" title="Auto Play Loop">🔁 LOOP: OFF</button>
                 </div>
             </div>
         </div>
 
-        <!-- RIGHT COLUMN -->
-        <div class="column">
-            <div class="panel" style="flex-shrink:0;">
+        <div id="right-sidebar">
+            <div id="metrics-panel" class="panel">
                 <div class="panel-header">⚡ Live Engine Metrics</div>
-
-                <div style="
-                    display:grid;
-                    grid-template-columns: 1fr 1fr;
-                    gap:6px 12px;
-                    padding:8px;
-                    font-size:11px;
-                ">
-
-                    <div style="color:#64748b;">PRICE</div>
-                    <div id="price"
-                        class="loading"
-                        style="color:#22d3ee;font-weight:bold;text-align:right;">
-                        Loading...
-                    </div>
-
-                    <div style="color:#64748b;">SIGNAL</div>
-                    <div id="signal"
-                        class="loading"
-                        style="color:#facc15;font-weight:bold;text-align:right;">
-                        Loading...
-                    </div>
-
-                    <div style="
-                        grid-column:1 / -1;
-                        border-top:1px solid #243244;
-                        margin:2px 0;
-                    "></div>
-
-                    <div style="color:#64748b;">TREND</div>
-                    <div id="trend"
-                        class="loading"
-                        style="color:#22d3ee;font-weight:bold;text-align:right;">
-                        Loading...
-                    </div>
-
-                    <div style="color:#64748b;">CONFIDENCE</div>
-                    <div id="confidence"
-                        class="loading"
-                        style="color:#fff;font-weight:bold;text-align:right;">
-                        Loading...
-                    </div>
-
-                    <div style="
-                        grid-column:1 / -1;
-                        border-top:1px solid #243244;
-                        margin:2px 0;
-                    "></div>
-
-                    <div style="color:#64748b;">RSI (14)</div>
-                    <div id="rsi"
-                        class="loading"
-                        style="color:#22d3ee;font-weight:bold;text-align:right;">
-                        Loading...
-                    </div>
-
-                    <div style="color:#64748b;">BUY / SELL</div>
-                    <div id="buy-sell-ratio"
-                        class="loading"
-                        style="color:#22c55e;font-weight:bold;text-align:right;">
-                        50% / 50%
-                    </div>
-
+                <div class="data-grid two-even">
+                    <div class="data-label">PRICE</div><div id="price" class="loading data-value">Loading...</div>
+                    <div class="data-label">SIGNAL</div><div id="signal" class="loading data-value">Loading...</div>
+                    <div class="divider"></div>
+                    <div class="data-label">TREND</div><div id="trend" class="loading data-value">Loading...</div>
+                    <div class="data-label">CONFIDENCE</div><div id="confidence" class="loading data-value">Loading...</div>
+                    <div class="divider"></div>
+                    <div class="data-label">RSI (14)</div><div id="rsi" class="loading data-value">Loading...</div>
+                    <div class="data-label">BUY / SELL</div><div id="buy-sell-ratio" class="loading data-value">50% / 50%</div>
                 </div>
             </div>
-                
-            <div class="panel" style="flex-shrink:0;">
+
+            <div id="fib-panel" class="panel">
                 <div class="panel-header">⚡ 4H Fibonacci</div>
-
-                <div id="fib-box"
-                    style="
-                        display:grid;
-                        grid-template-columns: 1fr 1fr;
-                        gap:5px 12px;
-                        padding:8px;
-                        font-size:11px;
-                    ">
-
-                    <div style="color:#64748b;">TIMEFRAME</div>
-                    <div id="fib-tf"
-                        style="color:#22d3ee;font-weight:bold;text-align:right;">
-                        4H
-                    </div>
-
-                    <div style="color:#64748b;">TREND</div>
-                    <div id="fib-trend"
-                        style="color:#fff;font-weight:bold;text-align:right;">
-                        Loading...
-                    </div>
-
-                    <div style="color:#64748b;">DIRECTION</div>
-                    <div id="fib-direction"
-                        style="color:#fff;font-weight:bold;text-align:right;">
-                        Loading...
-                    </div>
-
-                    <div style="
-                        grid-column:1 / -1;
-                        border-top:1px solid #243244;
-                        margin:3px 0;
-                    "></div>
-
-                    <div style="color:#94a3b8;">0%</div>
-                    <div id="fib-0"
-                        class="loading"
-                        style="color:#fff;font-weight:bold;text-align:right;">
-                        --
-                    </div>
-
-                    <div style="color:#94a3b8;">23.6%</div>
-                    <div id="fib-236"
-                        class="loading"
-                        style="color:#fff;font-weight:bold;text-align:right;">
-                        --
-                    </div>
-
-                    <div style="color:#94a3b8;">38.2%</div>
-                    <div id="fib-382"
-                        class="loading"
-                        style="color:#fff;font-weight:bold;text-align:right;">
-                        --
-                    </div>
-
-                    <div style="color:#facc15;font-weight:bold;">50%</div>
-                    <div id="fib-50"
-                        class="loading"
-                        style="color:#facc15;font-weight:bold;text-align:right;">
-                        --
-                    </div>
-
-                    <div style="color:#22d3ee;font-weight:bold;">61.8%</div>
-                    <div id="fib-618"
-                        class="loading"
-                        style="color:#22d3ee;font-weight:bold;text-align:right;">
-                        --
-                    </div>
-
-                    <div style="color:#94a3b8;">78.6%</div>
-                    <div id="fib-786"
-                        class="loading"
-                        style="color:#fff;font-weight:bold;text-align:right;">
-                        --
-                    </div>
-
-                    <div style="color:#94a3b8;">100%</div>
-                    <div id="fib-100"
-                        class="loading"
-                        style="color:#fff;font-weight:bold;text-align:right;">
-                        --
-                    </div>
-
+                <div id="fib-box" class="data-grid two-even">
+                    <div class="data-label">TIMEFRAME</div><div id="fib-tf" class="data-value">4H</div>
+                    <div class="data-label">TREND</div><div id="fib-trend" class="data-value">Loading...</div>
+                    <div class="data-label">DIRECTION</div><div id="fib-direction" class="data-value">Loading...</div>
+                    <div class="divider"></div>
+                    <div class="data-label">0%</div><div id="fib-0" class="loading data-value">--</div>
+                    <div class="data-label">23.6%</div><div id="fib-236" class="loading data-value">--</div>
+                    <div class="data-label">38.2%</div><div id="fib-382" class="loading data-value">--</div>
+                    <div class="data-label" style="color:#facc15;font-weight:700;">50%</div><div id="fib-50" class="loading data-value">--</div>
+                    <div class="data-label" style="color:#22d3ee;font-weight:700;">61.8%</div><div id="fib-618" class="loading data-value">--</div>
+                    <div class="data-label">78.6%</div><div id="fib-786" class="loading data-value">--</div>
+                    <div class="data-label">100%</div><div id="fib-100" class="loading data-value">--</div>
                 </div>
             </div>
 
-            <div class="panel" style="flex-shrink:0;">
+            <div id="vp-panel" class="panel">
                 <div class="panel-header">📊 4H Volume Profile</div>
-
-                <div id="vp-box"
-                    style="
-                        display:grid;
-                        grid-template-columns: 1fr 1fr;
-                        gap:6px 12px;
-                        padding:8px;
-                        font-size:11px;
-                    ">
-
-                    <div style="color:#64748b;">VAH</div>
-                    <div id="vp-vah"
-                        class="loading"
-                        style="color:#22d3ee;font-weight:bold;text-align:right;">--</div>
-
-                    <div style="color:#64748b;">POC</div>
-                    <div id="vp-poc"
-                        class="loading"
-                        style="color:#facc15;font-weight:bold;text-align:right;">--</div>
-
-                    <div style="color:#64748b;">VAL</div>
-                    <div id="vp-val"
-                        class="loading"
-                        style="color:#60a5fa;font-weight:bold;text-align:right;">--</div>
-
+                <div id="vp-box" class="data-grid two-even">
+                    <div class="data-label">VAH</div><div id="vp-vah" class="loading data-value">--</div>
+                    <div class="data-label">POC</div><div id="vp-poc" class="loading data-value">--</div>
+                    <div class="data-label">VAL</div><div id="vp-val" class="loading data-value">--</div>
                 </div>
             </div>
-            <div class="panel" style="flex-shrink: 0;">
-                <div class="panel" style="flex-shrink:0;">
-                    <div class="panel-header">📦 Order Blocks & Heatmap</div>
 
-                    <div id="order-blocks-box"
-                        style="
-                            display:grid;
-                            grid-template-columns: 1fr 1.4fr;
-                            gap:6px 12px;
-                            padding:8px;
-                            font-size:11px;
-                        ">
-
-                        <div style="color:#64748b;">STATUS</div>
-                        <div id="ob-status"
-                            class="loading"
-                            style="color:#22d3ee;font-weight:bold;text-align:right;">
-                            Loading...
-                        </div>
-
-                        <div style="color:#22c55e;">BULLISH OB</div>
-                        <div id="ob-bullish"
-                            class="loading"
-                            style="color:#22c55e;font-weight:bold;text-align:right;">
-                            --
-                        </div>
-
-                        <div style="color:#ef4444;">BEARISH OB</div>
-                        <div id="ob-bearish"
-                            class="loading"
-                            style="color:#ef4444;font-weight:bold;text-align:right;">
-                            --
-                        </div>
-
-                        <div style="
-                            grid-column:1 / -1;
-                            border-top:1px solid #243244;
-                            margin:3px 0;
-                        "></div>
-
-                        <div style="color:#f59e0b;">HEATMAP</div>
-                        <div id="ob-heatmap"
-                            class="loading"
-                            style="color:#fff;font-weight:bold;text-align:right;">
-                            Calibrating...
-                        </div>
-
-                    </div>
+            <div id="ob-panel" class="panel">
+                <div class="panel-header">📦 Order Blocks & Heatmap</div>
+                <div id="order-blocks-box" class="data-grid">
+                    <div class="data-label">STATUS</div><div id="ob-status" class="loading data-value">Loading...</div>
+                    <div class="data-label" style="color:#22c55e;">BULLISH OB</div><div id="ob-bullish" class="loading data-value">--</div>
+                    <div class="data-label" style="color:#ef4444;">BEARISH OB</div><div id="ob-bearish" class="loading data-value">--</div>
+                    <div class="divider"></div>
+                    <div class="data-label" style="color:#f59e0b;">HEATMAP</div><div id="ob-heatmap" class="loading data-value">Calibrating...</div>
                 </div>
+            </div>
 
             <div id="tape-panel" class="panel">
                 <div class="panel-header">⌚ Time & Sales Tape</div>
                 <div class="tape-container" id="tape-box">
                     <div class="tape-header-row">
-                        <div>TIME</div>
-                        <div style="text-align: right;">PRICE</div>
-                        <div style="text-align: right;">SIZE</div>
+                        <div>TIME</div><div style="text-align:right;">PRICE</div><div style="text-align:right;">SIZE</div>
                     </div>
                     <div id="tape-rows-container"></div>
                 </div>
@@ -836,7 +434,7 @@ html_content = """<!DOCTYPE html>
         </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
         // 1. TRADINGVIEW WIDGET
         try {
