@@ -74,155 +74,248 @@ html_content = """<!DOCTYPE html>
     <title>Trading Engine Dashboard</title>
     <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
     <style>
-        * { box-sizing: border-box; }
-        html, body { 
-            width: 100%; 
-            height: 100vh; 
-            max-height: 100vh;
-            overflow: hidden; /* STRICT LOCK FOR PC/CAR */
-            background: #0b0e14; 
-            color: #fff; 
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
-            margin: 0; 
-            padding: 0; 
+        * {
+            box-sizing: border-box;
         }
-        .mission-banner { 
-            background: #131722; 
-            padding: 3px 8px; 
-            text-align: center; 
-            color: #0ecb81; 
-            font-style: italic; 
-            font-weight: bold; 
-            font-size: 11px; 
-            border-bottom: 1px solid #2a2e39; 
+
+        html,
+        body {
+            width: 100%;
+            height: 100vh;
+            max-height: 100vh;
+            overflow: hidden;
+            background: #0b0e14;
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* =========================================================
+        TOP BANNER
+        ========================================================= */
+
+        .mission-banner {
+            background: #131722;
+            padding: 3px 8px;
+            text-align: center;
+            color: #0ecb81;
+            font-style: italic;
+            font-weight: bold;
+            font-size: 11px;
+            border-bottom: 1px solid #2a2e39;
             height: 22px;
             line-height: 16px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        .dashboard-grid { 
-            display: grid; 
-            grid-template-columns: 2fr 1fr; /* PERFECT SIDE-BY-SIDE */
-            gap: 6px; 
-            padding: 6px; 
-            height: calc(100vh - 22px); 
-            width: 100%; 
+
+        /* =========================================================
+        MAIN DASHBOARD
+        ========================================================= */
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 6px;
+            padding: 6px;
+            width: 100%;
+            height: calc(100vh - 22px);
         }
-        /* RIGHT PANEL DESKTOP SCROLL */
-        .dashboard-grid > .column:last-child {
-            height: calc(100vh - 30px) !important;
-            max-height: calc(100vh - 30px) !important;
-            overflow-y: auto !important;
-            overflow-x: hidden !important;
-            padding-right: 4px;
-        }
-        .panel { 
-            background: #131722; 
-            border: 1px solid #2a2e39; 
-            border-radius: 6px; 
-            padding: 6px 8px; 
-            display: flex; 
-            flex-direction: column; 
-            width: 100%; 
+
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            height: 100%;
+            min-height: 0;
             overflow: hidden;
         }
-        .panel-header { 
-            font-weight: bold; 
-            margin-bottom: 4px; 
-            color: #d1d4dc; 
+
+        /* =========================================================
+        GENERAL PANELS
+        ========================================================= */
+
+        .panel {
+            background: #131722;
+            border: 1px solid #2a2e39;
+            border-radius: 6px;
+            padding: 6px 8px;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            font-weight: bold;
+            margin-bottom: 4px;
+            color: #d1d4dc;
             font-size: 11px;
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             flex-shrink: 0;
         }
-        
-        /* TRADINGVIEW ISOLATION FIX */
+
+        /* =========================================================
+        CHART
+        ========================================================= */
+
         #chart-panel {
-            flex: none;
-            height: 650px;
+            flex: 1 1 auto;
+            min-height: 0;
             display: flex;
             flex-direction: column;
         }
+
         #chart-wrapper {
-            position: relative; 
-            flex: 1; 
-            width: 100%; 
-            min-height: 200px;
+            position: relative;
+            flex: 1;
+            width: 100%;
+            min-height: 0;
         }
-        /* Locks the iframe so it cannot blow up the Tesla screen */
+
         #tradingview_chart {
-            position: absolute; 
-            top: 0; left: 0; right: 0; bottom: 0;
+            position: absolute;
+            inset: 0;
         }
+
+        /* =========================================================
+        MUSIC VISUALIZER
+        ========================================================= */
 
         #visualizer-panel {
-            flex-shrink: 0;
+            height: 145px;
             min-height: 145px;
+            flex: 0 0 145px;
         }
 
-        /* RIGHT COLUMN */
-        .metrics-grid { 
-            display: grid; 
-            grid-template-columns: 1fr 1fr; 
-            gap: 4px; 
-            width: 100%; 
+        #music-box-container {
+            width: 100%;
+            height: 90px;
+            background: radial-gradient(circle at center, #111422 0%, #030407 100%);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #2a2e39;
         }
-        .metric-box { 
-            background: #1e222d; 
-            padding: 4px 6px; 
-            border-radius: 4px; 
-            border-left: 3px solid #3b82f6; 
+
+        /* =========================================================
+        RIGHT COLUMN METRICS
+        ========================================================= */
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            width: 100%;
+        }
+
+        .metric-box {
+            background: #1e222d;
+            padding: 4px 6px;
+            border-radius: 4px;
+            border-left: 3px solid #3b82f6;
             word-break: break-word;
             display: flex;
             flex-direction: column;
             justify-content: center;
         }
-        .metric-title { font-size: 9px; color: #848e9c; text-transform: uppercase; }
-        .metric-value { font-size: 12px; font-weight: bold; margin-top: 2px; }
-        .loading { color: #f59e0b; font-style: italic; }
-        .value { color: #0ecb81; }
-        
-        .list-box { 
-            background: #1e222d; 
-            padding: 4px 8px; 
-            border-radius: 4px; 
-            font-family: monospace; 
-            font-size: 10px; 
-            width: 100%; 
-            line-height: 1.2; 
+
+        .metric-title {
+            font-size: 9px;
+            color: #848e9c;
+            text-transform: uppercase;
+        }
+
+        .metric-value {
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 2px;
+        }
+
+        .loading {
+            color: #f59e0b;
+            font-style: italic;
+        }
+
+        .value {
+            color: #0ecb81;
+        }
+
+        .list-box {
+            background: #1e222d;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 10px;
+            width: 100%;
+            line-height: 1.2;
             display: flex;
             flex-direction: column;
             gap: 2px;
         }
-        
+
+        /* =========================================================
+        TIME & SALES
+        ========================================================= */
+
         #tape-panel {
-            height: 350px;
-            flex: none;
+            flex: 1 1 auto;
+            min-height: 140px;
             display: flex;
             flex-direction: column;
         }
+
         .tape-container {
             flex: 1;
-            overflow-y: auto; 
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
             display: flex;
             flex-direction: column;
         }
-        .tape-header-row, .tape-row { 
-            display: grid; 
-            grid-template-columns: 60px 1fr 65px; 
-            padding: 2px 6px; 
-            border-bottom: 1px solid #2a2e39; 
-            align-items: center; 
+
+        .tape-header-row,
+        .tape-row {
+            display: grid;
+            grid-template-columns: 60px 1fr 65px;
+            padding: 2px 6px;
+            border-bottom: 1px solid #2a2e39;
+            align-items: center;
             font-size: 11px;
         }
-        .tape-header-row { background: #131722; color: #848e9c; font-weight: bold; position: sticky; top: 0; z-index: 2; }
-        .tape-row.bull div { color: #0ecb81 !important; }
-        .tape-row.bear div { color: #f6465d !important; }
-        .tape-row.neutral div { color: #848e9c !important; }
+
+        .tape-header-row {
+            background: #131722;
+            color: #848e9c;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        .tape-row.bull div {
+            color: #0ecb81 !important;
+        }
+
+        .tape-row.bear div {
+            color: #f6465d !important;
+        }
+
+        .tape-row.neutral div {
+            color: #848e9c !important;
+        }
+
         .tape-row.large-print.bull {
-            background: linear-gradient(90deg, rgba(255,215,0,0.45), rgba(14,203,129,0.30)) !important;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 215, 0, 0.45),
+                rgba(14, 203, 129, 0.30)
+            ) !important;
             border-left: 3px solid #ffd700;
         }
 
@@ -232,7 +325,11 @@ html_content = """<!DOCTYPE html>
         }
 
         .tape-row.large-print.bear {
-            background: linear-gradient(90deg, rgba(255,215,0,0.45), rgba(246,70,93,0.30)) !important;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 215, 0, 0.45),
+                rgba(246, 70, 93, 0.30)
+            ) !important;
             border-left: 3px solid #ffd700;
         }
 
@@ -241,112 +338,59 @@ html_content = """<!DOCTYPE html>
             font-weight: bold;
         }
 
-        .music-ctrl-btn { 
-            background: #1e222d; 
-            border: 1px solid #2a2e39; 
-            color: #fff; 
-            padding: 4px 8px; 
-            border-radius: 4px; 
-            cursor: pointer; 
-            font-size: 11px; 
-            font-weight: bold; 
-            transition: 0.2s; 
-        }
-        .music-ctrl-btn:hover { background: #2a2e39; border-color: #3b82f6; }
+        /* =========================================================
+        MUSIC BUTTONS
+        ========================================================= */
 
-        #status-banner { display: none; background: #f6465d; color: white; padding: 4px; text-align: center; font-size: 11px; font-weight: bold; position: fixed; top: 0; left: 0; width: 100%; z-index: 9999; }
-
-        /* STRICT MOBILE EXCEPTION - ONLY CATCHES ACTUAL PHONES (600px limit) */
-        @media (max-width: 600px) {
-            html, body { 
-                overflow-y: auto !important; /* UNLOCKS SCROLLING */
-                height: auto !important; 
-                max-height: none !important; 
-            }
-            .dashboard-grid { 
-                display: flex !important; 
-                flex-direction: column !important; /* STACKS EVERYTHING */
-                height: auto !important; 
-            }
-            .column { 
-                height: auto !important; 
-                overflow: visible !important; 
-            }
-            #chart-panel { 
-                height: 450px !important; 
-                flex: none !important; 
-            }
-            #chart-wrapper {
-                height: 100% !important;
-            }
-            #tape-panel { 
-                height: 350px !important; 
-                flex: none !important; 
-            }
+        .music-ctrl-btn {
+            background: #1e222d;
+            border: 1px solid #2a2e39;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+            transition: 0.2s;
         }
 
-       html, body {
+        .music-ctrl-btn:hover {
+            background: #2a2e39;
+            border-color: #3b82f6;
+        }
+
+        /* =========================================================
+        CONNECTION STATUS
+        ========================================================= */
+
+        #status-banner {
+            display: none;
+            background: #f6465d;
+            color: white;
+            padding: 4px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: bold;
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            height: 100%;
-            overflow: hidden;
+            z-index: 9999;
         }
 
-        .dashboard-grid {
-            height: calc(100vh - 22px);
-        }
+        /* =========================================================
+        TESLA / SHORT WIDE SCREEN
+        ========================================================= */
 
-        .column {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            height: 100%;
-            overflow: hidden;
-        }
-
-       /* TESLA COMPACT VIEW */
         @media (min-width: 1000px) and (max-height: 900px) {
 
-            html,
-            body {
-                width: 100%;
-                height: 100%;
-                overflow: hidden !important;
-            }
-
             .dashboard-grid {
-                height: calc(100vh - 22px) !important;
-                grid-template-columns: 2fr 1fr;
-                gap: 6px;
+                gap: 4px;
+                padding: 4px;
             }
 
             .column {
-                height: 100% !important;
-                overflow: hidden !important;
                 gap: 4px;
-            }
-
-            #chart-panel {
-                height: 430px !important;
-                flex: none !important;
-            }
-
-            #chart-wrapper {
-                height: 100% !important;
-            }
-
-            #visualizer-panel {
-                height: 150px !important;
-                min-height: 150px !important;
-                flex: none !important;
-            }
-
-            #music-box-container {
-                height: 90px !important;
-            }
-
-            #tape-panel {
-                height: 180px !important;
-                flex: none !important;
             }
 
             .panel {
@@ -354,16 +398,87 @@ html_content = """<!DOCTYPE html>
             }
 
             .panel-header {
-                margin-bottom: 3px;
+                font-size: 10px;
+                margin-bottom: 2px;
+            }
+
+            #visualizer-panel {
+                height: 118px;
+                min-height: 118px;
+                flex-basis: 118px;
+            }
+
+            #music-box-container {
+                height: 68px;
+            }
+
+            .metric-title {
+                font-size: 8px;
+            }
+
+            .metric-value {
                 font-size: 10px;
             }
 
-            .metric-grid {
-                gap: 2px;
-                font-size: 10px;
+            .list-box {
+                font-size: 9px;
+                padding: 3px 6px;
+                gap: 1px;
+            }
+
+            .tape-header-row,
+            .tape-row {
+                font-size: 9px;
+                padding: 1px 5px;
+                grid-template-columns: 54px 1fr 58px;
             }
         }
-       
+
+        /* =========================================================
+        PHONE
+        ========================================================= */
+
+        @media (max-width: 600px) {
+
+            html,
+            body {
+                height: auto;
+                max-height: none;
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+
+            .dashboard-grid {
+                display: flex;
+                flex-direction: column;
+                height: auto;
+            }
+
+            .column {
+                height: auto;
+                overflow: visible;
+            }
+
+            #chart-panel {
+                height: 450px;
+                flex: none;
+            }
+
+            #chart-wrapper {
+                height: 100%;
+            }
+
+            #visualizer-panel {
+                height: 145px;
+                min-height: 145px;
+                flex-basis: 145px;
+            }
+
+            #tape-panel {
+                height: 350px;
+                flex: none;
+            }
+        }
     </style>
 </head>
 <body>
