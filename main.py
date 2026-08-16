@@ -535,7 +535,21 @@ html_content = """<!DOCTYPE html>
             #tape-panel {
                 min-height: 85px !important;
             }
+
+            /* TESLA — SHORTEN RIGHT COLUMN ONLY */
+            @media (min-width: 1000px) and (max-height: 900px) {
+
+                .dashboard-grid > .column:last-child {
+                    zoom: 0.82;
+                    width: 121.95%;
+                    height: 100%;
+                    transform-origin: top left;
+                }
+
+            }
         }
+
+
     </style>
 </head>
 <body>
